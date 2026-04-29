@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Food Ordering System</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    select, input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+    }
+
+    button {
+      background: #28a745;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #218838;
+    }
+
+    ul {
+      margin-top: 20px;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      background: #eee;
+      padding: 10px;
+      margin-bottom: 5px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .remove-btn {
+      background: red;
+      border: none;
+      color: white;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    .total {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Food Ordering System</h2>
+
+  <!-- MENU -->
+  <select id="item">
+    <option value="burger">Burger - ₱60</option>
+    <option value="fries">Fries - ₱50</option>
+    <option value="fishbol">Fishbol - ₱20</option>
+    <option value="kikiam">Kikiam - ₱25</option>
+  </select>
+
+  <input type="number" id="qty" value="1" min="1">
+
+  <button onclick="addOrder()">Add Order</button>
+
+  <!-- ORDER LIST -->
+  <ul id="orderList"></ul>
+
+  <div class="total">Total: ₱<span id="total">0</span></div>
+
+  <!-- PAYMENT -->
+  <input type="number" id="cash" placeholder="Enter cash">
+  <button onclick="calculateChange()">Pay</button>
+
+  <div class="total">Change: ₱<span id="change">0</span></div>
+</div>
+
+<script>
+  // MENU OBJECT (KEY-VALUE PAIRS)
+  const menu = {
+    burger: 60,
+    fries: 50,
+    fishbol: 20,
+    kikiam: 25
+  };
+
+  let total = 0;
+
+  function addOrder() {
+    const item = document.getElementById("item").value;
+    const qty = parseInt(document.getElementById("qty").value);
+
+    const price = menu[item];
+    const subtotal = price * qty;
+
+    total += subtotal;
+
+    // Create list item
+    const li = document.createElement("li");
+
+    const text = document.createElement("span");
+    text.textContent = `${item} x${qty} = ₱${subtotal}`;
+
+    // Remove button
+    const removeBtn = document.createElement("button");
+    removeBtn.textContent = "X";
+    removeBtn.className = "remove-btn";
+
+    removeBtn.onclick = function() {
+      total -= subtotal;
+      document.getElementById("total").textContent = total;
+      li.remove();
+    };
+
+    li.appendChild(text);
+    li.appendChild(removeBtn);
+
+    document.getElementById("orderList").appendChild(li);
+
+    // Update total
+    document.getElementById("total").textContent = total;
+  }
+
+  function calculateChange() {
+    const cash = parseFloat(document.getElementById("cash").value);
+
+    if (cash < total) {
+      alert("Not enough cash!");
+      return;
+    }
+
+    const change = cash - total;
+    document.getElementById("change").textContent = change;
+  }
+</script>
+
+</body>
+</html>
